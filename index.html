@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="d">
+        <div class="d1"><h1 style="text-align: center;">Message</h1>
+    <p>200 characters maximum</p>
+    <textarea name="" id="textarea" placeholder="Type something here.." maxlength="200"></textarea>
+    <p id="characters">0/200 characters</p>
+    <p id="extracounter">200 characters remaining</p>
+    <p id="warning"></p></div></div>
+
+    <style>
+     .d{display: flex;flex-direction: column;justify-content: center;align-items: center;margin-top: 100px;}
+     .d1{background-color: deepskyblue; height: 500px; width: 500px;text-align: center;
+        border-radius: 10px;box-shadow: 0 0 5px gray;}
+     #textarea{padding: 70px; border-radius: 10px;box-shadow: 2px 2px grey;}
+    </style>
+    <script>
+
+ var textarea=document.getElementById("textarea")
+  var counter=document.getElementById("characters")
+  var warning=document.getElementById("warning")
+   var extracounter=document.getElementById("extracounter")
+ 
+  
+   textarea.addEventListener("input", function(){
+
+    var typedcharacters = textarea.value.length
+    var remaincharacters = 200 - textarea.value.length
+
+    counter.textContent= typedcharacters + "/200 characters"
+
+    extracounter.textContent= remaincharacters + " characters remaining"
+
+    // warning
+    if(typedcharacters>=200){
+        warning.textContent = "character limit reached!"
+    }
+    else {
+    warning.textContent = ""
+    }  
+})
+    </script>
+</body>
+</html>
